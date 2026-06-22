@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Label Splitter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>PDF Label Splitter</h1>
+      <p>Mehrfachnutzen-PDFs in einzelne, zugeschnittene PDF-Dateien zerlegen.</p>
+    </header>
+
+    <section class="card">
+      <h2>PDF verarbeiten</h2>
+      <form id="processForm">
+        <label class="file">
+          PDF-Datei
+          <input type="file" id="pdf" name="pdf" accept="application/pdf" required>
+        </label>
+
+        <h3>Modus</h3>
+        <div class="mode-box">
+          <label class="radio-line">
+            <input type="radio" name="mode" value="range" checked>
+            Seitenbereich verarbeiten
+          </label>
+          <label class="radio-line">
+            <input type="radio" name="mode" value="search">
+            Eine Materialnummer suchen und nur diese Seite extrahieren
+          </label>
+        </div>
+
+        <div class="grid">
+          <label>Startseite
+            <input type="number" name="start" value="3" min="1" required>
+          </label>
+          <label>Schlussseite
+            <input type="number" name="end" value="12" min="1" required>
+          </label>
+        </div>
+
+        <label id="searchNumberRow" class="hidden">Materialnummer suchen
+          <input type="text" name="searchNumber" maxlength="6" placeholder="z. B. 247329">
+        </label>
+
+        <h3>Ausschnitt / Mediabox in mm</h3>
+        <p class="hint">X/Y werden von oben links gemessen. Es wird nur ein Nutzen pro Seite behalten.</p>
+        <div class="grid four">
+          <label>X
+            <input type="text" name="x" value="0" required>
+          </label>
+          <label>Y
+            <input type="text" name="y" value="0,25" required>
+          </label>
+          <label>Breite
+            <input type="text" name="w" value="210" required>
+          </label>
+          <label>Höhe
+            <input type="text" name="h" value="148" required>
+          </label>
+        </div>
+
+        <div class="profiles">
+          <button type="button" data-profile="a5">A5 2-fach: 210 × 148</button>
+          <button type="button" data-profile="a6">A6 4-fach: 148 × 105</button>
+          <button type="button" data-profile="a7">A7 8-fach: 105 × 74</button>
+        </div>
+
+        <button class="primary" type="submit">Verarbeiten</button>
+      </form>
+    </section>
+
+        <h3>Vorschau</h3>
+        <div class="preview-toolbar">
+          <button type="button" id="prevPage" disabled>← Vorherige Seite</button>
+          <span id="pageInfo">Keine PDF geladen</span>
+          <button type="button" id="nextPage" disabled>Nächste Seite →</button>
+        </div>
+        <p class="hint">Der rote Rahmen zeigt den aktuell eingestellten Ausschnitt / die Mediabox.</p>
+        <div id="previewWrap" class="preview-wrap">
+          <canvas id="pdfCanvas"></canvas>
+          <div id="cropOverlay" class="crop-overlay hidden"></div>
+        </div>
+
+        <section class="card">
+      <h2>Status</h2>
+      <div id="status">Bereit.</div>
+      <a id="download" class="download hidden" href="#">ZIP herunterladen</a>
+      <pre id="log"></pre>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

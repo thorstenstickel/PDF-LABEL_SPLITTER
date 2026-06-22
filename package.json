@@ -1,0 +1,28 @@
+{
+  "name": "pdf-label-splitter",
+  "version": "0.1.0",
+  "description": "Lokales Tool zum Zerlegen von PDF-Mehrfachnutzen in Einzelnutzen mit Dateinamen aus Materialnummern.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "pdf",
+    "label",
+    "splitter"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "archiver": "^8.0.0",
+    "express": "^5.2.1",
+    "multer": "^2.2.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.0.227"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

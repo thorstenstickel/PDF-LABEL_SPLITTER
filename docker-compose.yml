@@ -1,0 +1,15 @@
+services:
+  pdf-label-splitter:
+    build: .
+    image: pdf-label-splitter
+    container_name: pdf-label-splitter
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./output:/app/output
+      - ./temp:/app/temp
+    restart: unless-stopped
+    environment:
+      FILE_RETENTION_HOURS: 24
+      CLEANUP_INTERVAL_MINUTES: 60

@@ -1,0 +1,77 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1f2937;
+  background: #f3f4f6;
+}
+
+body { margin: 0; }
+.container { max-width: 1040px; margin: 32px auto; padding: 0 20px; }
+header { margin-bottom: 24px; }
+h1 { margin-bottom: 6px; }
+.card { background: white; padding: 22px; margin-bottom: 18px; border-radius: 14px; box-shadow: 0 2px 18px rgba(0,0,0,.08); }
+label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; }
+input { padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; }
+.file { margin-bottom: 18px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+.grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.hint { color: #6b7280; margin-top: -6px; }
+.profiles { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+button { border: 0; border-radius: 9px; padding: 10px 14px; cursor: pointer; background: #e5e7eb; font-weight: 700; }
+button.primary { background: #111827; color: white; font-size: 16px; padding: 12px 18px; }
+button:disabled { opacity: .6; cursor: not-allowed; }
+.download { display: inline-block; margin-top: 14px; background: #047857; color: white; padding: 12px 16px; border-radius: 9px; text-decoration: none; font-weight: 700; }
+.hidden { display: none; }
+pre { white-space: pre-wrap; background: #0f172a; color: #e5e7eb; padding: 14px; border-radius: 10px; min-height: 80px; }
+@media (max-width: 760px) { .grid, .grid.four { grid-template-columns: 1fr; } }
+
+.mode-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.radio-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.radio-line input { width: auto; }
+
+.preview-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+#pageInfo {
+  font-weight: 700;
+  min-width: 160px;
+}
+
+.preview-wrap {
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #e5e7eb;
+  margin-bottom: 22px;
+}
+
+#pdfCanvas {
+  display: block;
+  max-width: 100%;
+}
+
+.crop-overlay {
+  position: absolute;
+  border: 2px solid #dc2626;
+  background: rgba(220, 38, 38, 0.08);
+  box-sizing: border-box;
+  pointer-events: none;
+}
